@@ -1,5 +1,6 @@
 {
   "name": "dial-and-done",
+  "displayName": "Dial & Done",
   "description": "Real-world phone line for Claude and Claude Duet: place bounded outbound calls across 24+ languages, navigate IVR menus, wait on hold, escalate out-of-policy decisions mid-call, and return verified outcomes with verbatim quotes.",
   "version": "1.0.0",
   "author": {
