@@ -1,0 +1,25 @@
+{
+  "name": "dial-and-done",
+  "description": "Real-world phone line for Claude and Claude Duet: place bounded outbound calls across 24+ languages, navigate IVR menus, wait on hold, escalate out-of-policy decisions mid-call, and return verified outcomes with verbatim quotes.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Seven Generations Labs LLC",
+    "email": "dasha@dialanddone.com",
+    "url": "https://dialanddone.com"
+  },
+  "homepage": "https://dialanddone.com",
+  "repository": "https://github.com/daxxac/dial-and-done-claude",
+  "privacyPolicyUrl": "https://dialanddone.com/legal/privacy",
+  "icon": ".claude-plugin/icon.png",
+  "license": "MIT",
+  "keywords": [
+    "phone",
+    "calls",
+    "voice-agent",
+    "telephony",
+    "ivr",
+    "booking",
+    "errands",
+    "duet"
+  ]
+}
