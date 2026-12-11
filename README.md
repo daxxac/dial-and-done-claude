@@ -1,64 +1,40 @@
-# Dial & Done for Claude & Claude Duet
+# Dial & Done
 
-**Dial & Done** gives Claude, **Claude Duet**, and Claude Code a real-world carrier phone line across **24+ languages** — built to navigate automated IVR menus, wait on hold, negotiate within pre-authorized bounds, escalate unexpected mid-call questions live, and return verified outcomes backed by verbatim transcript quotes.
+**Dial & Done** provides a carrier phone line across **24+ languages** to navigate automated IVR menus, wait on hold, negotiate within pre-approved bounds, escalate unexpected mid-call questions in real time, and return verified outcomes backed by verbatim transcript quotes.
 
-- **Website:** [https://dialanddone.com](https://dialanddone.com)
-- **Developer & MCP Docs:** [https://dialanddone.com/en/developers](https://dialanddone.com/en/developers)
-- **Remote MCP Endpoint (Streamable HTTP + OAuth 2.1 PKCE):** `https://dialanddone.com/v1/mcp`
-- **Privacy Policy:** [https://dialanddone.com/legal/privacy](https://dialanddone.com/legal/privacy)
-- **Terms of Service:** [https://dialanddone.com/legal/terms](https://dialanddone.com/legal/terms)
+- [Dial & Done Website](https://dialanddone.com)
+- [Documentation](https://dialanddone.com/en/developers)
+- [Privacy Policy](https://dialanddone.com/legal/privacy)
+- [Terms of Service](https://dialanddone.com/legal/terms)
 
----
+## Overview
 
-## Key Capabilities
+- **Bounded Authority Envelope:** Pre-authorize acceptable alternative time slots and strict financial limits (`$0` default) before dialing so unauthorized terms are never committed.
+- **24+ Native Languages (Stock Neural TTS Only — No Voice Cloning):** Greets and speaks in the interlocutor's language (English, German, French, Spanish, Italian, Dutch, Portuguese, Polish, Czech, Swedish, Norwegian, Danish, Finnish, Greek, Turkish, Hebrew, Ukrainian, Russian, Arabic, and more) using standard pre-built neural TTS voices with upfront AI disclosure. Dial & Done never clones a real person's voice.
+- **Live Mid-Call Escalations & Whispers:** When an interlocutor asks an out-of-policy question (such as an unexpected deposit or alternate date), Dial & Done pauses briefly and surfaces the question for immediate confirmation.
+- **Background & Scheduled Errands:** Schedule calls for target local business hours, wait through long hold queues automatically, and review verified outcomes with verbatim quotes in daily briefings.
+- **Verified Personal Caller ID & Dedicated Numbers:** Verify an existing mobile number via a 30-second keypad call so recipients recognize the caller number, or provision a dedicated phone number with inbound callback routing.
 
-- **Bounded Authority Envelope:** Pre-authorize acceptable alternative times and strict financial limits (`$0` default) before dialing so the voice agent never commits unauthorized terms.
-- **24+ Native Languages (Stock Neural Voices Only — No Voice Cloning):** Automatically greets and speaks in the callee's language (English, German, French, Spanish, Italian, Dutch, Portuguese, Polish, Czech, Swedish, Norwegian, Danish, Finnish, Greek, Turkish, Hebrew, Ukrainian, Russian, Arabic, and more) using standard pre-built neural TTS voices with upfront AI disclosure, adapting dynamically if the interlocutor switches languages mid-call. Dial & Done never clones a real person's voice.
-- **Live Mid-Call Escalations & Whispers:** When a callee asks an out-of-policy question (e.g., an unexpected deposit or different date), Dial & Done holds briefly and wakes Claude / Claude Duet immediately (`requires_user_confirmation`) so you stay in control.
-- **Proactive Claude Duet Workflows:** Combine Dial & Done with Gmail, Google Calendar, and Slack in Claude Duet — schedule calls for target business hours (`scheduled_at`) while you sleep, let Duet wait on hold in the cloud, and wake up to verified results with verbatim quotes in your Morning Brief.
-- **Verified Personal Caller ID & Dedicated Numbers:** Verify your existing mobile number via a 30-second keypad call so recipients see your number, or provision a dedicated DID with inbound callback routing.
-- **Starter Call Credit:** New accounts signing up through the OAuth 2.1 flow receive **$2.00 in starter call credit** automatically.
+## Tools
 
----
-
-## MCP Tools Included
-
-| Tool | Mode | Description |
+| Tool | Mode | Purpose |
 |---|---|---|
-| `get_phone_identity` | Read-only | Inspect active outbound Caller ID, dedicated DIDs, assistant display name, and call credit balance. |
-| `execute_phone_task` | Write / Gate | Place or schedule a bounded outbound phone call (`+E.164`) and wait for completion or mid-call escalation. |
-| `get_phone_task` | Read-only | Check live call status, pending escalation questions, verified outcome, and verbatim evidence (supports long-polling). |
-| `respond_to_escalation` | Write / Gate | Answer a live mid-call escalation (`decision_id`) or inject a real-time whisper (`decision_id="whisper"`). |
-| `cancel_phone_task` | Write / Gate | Immediate kill switch — sends SIP `BYE` (`<200ms`) and aborts an active or scheduled call. |
-| `get_phone_task_transcript` | Read-only | Retrieve the full diarized stereo transcript (`agent` vs `callee`) for audit. |
-| `manage_phone_identity` | Write / Gate | Verify personal Caller ID, provision/release dedicated DIDs (+CNAM), or configure assistant display name and stock TTS engine. |
+| `get_phone_identity` | Read-only | Inspect active outbound Caller ID, dedicated numbers, assistant display name, and call credit balance. |
+| `execute_phone_task` | Write | Place or schedule a bounded outbound phone call and wait for completion or mid-call confirmation. |
+| `get_phone_task` | Read-only | Check live call progress, pending confirmation questions, verified outcome, and verbatim quotes. |
+| `respond_to_escalation` | Write | Answer a mid-call confirmation question or send a live mid-call note. |
+| `cancel_phone_task` | Write | End an active call or cancel a scheduled call immediately. |
+| `get_phone_task_transcript` | Read-only | Read the full diarized conversation transcript between the line and the interlocutor. |
+| `manage_phone_identity` | Write | Verify personal Caller ID, provision or release dedicated numbers, or update assistant display name. |
 
----
+## Getting Started
 
-## Installation
-
-### Claude.ai & Claude Duet
-1. Install **Dial & Done** from the **Claude Directory** (`claude.ai/plugins`), or open **Customize → Connectors → Add custom connector** and enter:
-   ```text
-   https://dialanddone.com/v1/mcp
-   ```
-2. Complete the one-time **OAuth 2.1 + PKCE** sign-in (email/phone 6-digit code or API key). Your connected phone line and `phone-errands` skill are automatically available in both Claude chat and **Claude Duet**.
-
-### Claude Code CLI
-```bash
-/plugin install dial-and-done --marketplace daxxac/dial-and-done-claude
-```
-Or mount the remote MCP server directly:
-```bash
-claude mcp add --transport http dial-and-done https://dialanddone.com/v1/mcp
-```
-
----
+Install **Dial & Done** from the Claude Directory and complete the OAuth 2.1 sign-in prompt when connecting the phone line. New accounts automatically receive **$2.00 in starter call credit**.
 
 ## Safety & Compliance
 
-Dial & Done enforces upfront AI disclosure on every call, speaks exclusively in standard pre-built stock neural TTS voices (**no voice cloning**), enforces region-aware recording consent, strict preflight blocks against emergency numbers (`911`/`112`/`999`), anti-impersonation and anti-phishing filters, and per-number anti-harassment rate limits.
+Dial & Done enforces upfront AI disclosure on every call, speaks exclusively in standard pre-built stock neural TTS voices (**no voice cloning**), enforces region-aware recording consent, blocks emergency service numbers, prohibits impersonation, and applies per-number anti-harassment limits.
 
 ## Support
 
-Questions or support: [dasha@dialanddone.com](mailto:dasha@dialanddone.com) · [https://dialanddone.com/en/developers](https://dialanddone.com/en/developers)
+For help or questions, visit [Dial & Done Documentation](https://dialanddone.com/en/developers).

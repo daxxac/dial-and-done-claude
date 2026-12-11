@@ -1,13 +1,13 @@
 ---
 description: Delegate a bounded real-world phone call via Dial & Done
-argument-hint: <phone-or-business> <objective>
+argument-hint: "[phone-or-business] [objective]"
 ---
 
 # Place a Dial & Done Phone Call
 
-Help the user prepare and execute a bounded outbound phone errand using the `dial-and-done` MCP tools:
+Prepare and execute a bounded outbound phone errand using the `dial-and-done` tools:
 
-1. Parse the target business/person, phone number (`+E.164`), objective, and any acceptable alternatives or budget constraints from `$ARGUMENTS` and conversation context.
-2. If the phone number or a critical parameter (such as desired date/time or party size) is missing, ask a concise clarifying question before dialing.
-3. Confirm the exact call brief (destination number, organization, objective, acceptable alternatives, and financial authority limit — defaulting to `$0` / no financial commitment unless explicitly approved) if not already confirmed by the user.
-4. Execute `execute_phone_task`, stay in the `get_phone_task(wait_up_to_seconds=45)` polling loop while `status == "in_progress"`, relay any `requires_user_confirmation` escalation immediately, and summarize the verified outcome with verbatim callee quotes when complete.
+1. Identify the target business or contact, phone number in E.164 format, objective, acceptable alternatives, and budget limit from the user's request.
+2. If the phone number or a key detail (such as desired date, time, or party size) is missing, ask a concise clarifying question before dialing.
+3. Confirm the call brief (destination number, organization, objective, acceptable alternatives, and financial limit — defaulting to `$0` unless explicitly approved) with the user.
+4. Run `execute_phone_task`, continue polling `get_phone_task` while `status` is `"in_progress"`, relay any `requires_user_confirmation` question immediately, and summarize the verified outcome with verbatim interlocutor quotes when finished.

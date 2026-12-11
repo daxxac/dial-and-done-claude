@@ -1,8 +1,8 @@
 {
   "name": "dial-and-done",
   "displayName": "Dial & Done",
-  "description": "Real-world phone line for Claude and Claude Duet: place bounded outbound calls across 24+ languages using standard pre-built neural voices (no voice cloning), navigate IVR menus, wait on hold, escalate mid-call questions live, and return verified outcomes with verbatim quotes.",
-  "version": "1.0.1",
+  "description": "Real-world phone line for Claude and Claude Duet: place bounded outbound calls across 24+ languages using standard pre-built neural TTS voices (no voice cloning), navigate IVR menus, wait on hold, escalate mid-call questions live, and return verified outcomes with verbatim quotes.",
+  "version": "1.0.2",
   "author": {
     "name": "Seven Generations Labs LLC",
     "email": "dasha@dialanddone.com",
@@ -16,10 +16,10 @@
   "keywords": [
     "phone",
     "calls",
-    "voice-agent",
     "telephony",
     "ivr",
     "booking",
+    "appointments",
     "errands",
     "duet"
   ]
