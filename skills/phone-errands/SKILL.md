@@ -16,6 +16,7 @@ Dial & Done gives the model a real carrier phone line across 24+ languages with 
 ## 1. Safety & Human-in-the-Loop Rules
 
 - **Never fabricate authorization:** Include only facts, time windows, personal details, and budget limits that the user explicitly authorized (or that come from user-approved connected context such as Calendar or Email).
+- **Upfront AI disclosure & stock neural voices only (no voice cloning):** Dial & Done always speaks in its own standard pre-built neural TTS voice with upfront AI disclosure; it never clones or models a real person's voice and never impersonates individuals, banks, or government agencies.
 - **Confirm before placing a real PSTN call or committing money:**
   - When operating proactively (for example, inside Claude Duet background workflows), draft the call plan first — destination organization, phone number in `+E.164` format, objective, acceptable alternatives, and financial limit (`allow_financial_commitment`, `max_financial_amount_minor`) — and get explicit user approval before invoking `execute_phone_task`.
   - Never dial emergency services (`911`, `112`, `999`), never impersonate banks, government agencies, or real individuals without AI disclosure, and never request OTP codes, passwords, or payment card numbers from callees.
@@ -23,7 +24,7 @@ Dial & Done gives the model a real carrier phone line across 24+ languages with 
 ## 2. Standard Execution Workflow
 
 1. **Check line & Caller ID (read-only, zero side effects):**
-   - Call `get_phone_identity` when you need to inspect the active outbound phone number, verified personal Caller ID, voice persona, or call credit balance.
+   - Call `get_phone_identity` when you need to inspect the active outbound phone number, verified personal Caller ID, assistant display name, or call credit balance.
    - If the user wants recipients to see their own mobile number on Caller ID, offer 30-second keypad verification via `manage_phone_identity(action="verify_caller_id_start", phone_number="+...")` followed by `action="verify_caller_id_check"`.
 
 2. **Prepare the bounded Authority Envelope:**
